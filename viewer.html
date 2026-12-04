@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SquareFish model viewer</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #7d3f8c; }
+      canvas { display: block; }
+      #morphs {
+        position: fixed; left: 12px; bottom: 12px; padding: 8px 12px; display: grid; gap: 4px;
+        font: 13px/1.4 system-ui, sans-serif; color: #fff;
+        background: rgba(0, 40, 48, 0.55); border-radius: 8px;
+      }
+      #morphs:empty { display: none; }
+      #morphs input { vertical-align: middle; }
+      #info {
+        position: fixed; left: 12px; top: 12px; padding: 8px 12px;
+        font: 13px/1.4 system-ui, sans-serif; color: #fff;
+        background: rgba(0, 40, 48, 0.55); border-radius: 8px; white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="info">loading…</div>
+    <div id="morphs"></div>
+    <script type="module" src="/src/viewer.js"></script>
+  </body>
+</html>

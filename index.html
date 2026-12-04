@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>SquareFish</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="game"></div>
+
+    <div id="hud" class="hidden">
+      <div class="gems"><span class="gem"></span><span id="hud-gems">0</span></div>
+      <div id="hud-score">0</div>
+    </div>
+
+    <div id="title" class="screen">
+      <h1 class="logo"><span>SQUARE</span><span>FISH</span></h1>
+      <p class="tap">TAP TO PLAY</p>
+      <p class="hint">Hold above the fish to swim up, below to dive. Let go and it sinks.<br />Pass the mines, eat the diamonds, take the pearl from the crab.</p>
+    </div>
+
+    <div id="over" class="screen hidden">
+      <h2 id="over-title" class="outline">GAME OVER</h2>
+      <div id="over-score" class="pill big">0</div>
+      <div class="stats">
+        <span><span class="gem"></span><span id="over-gems">0</span></span>
+        <span><span class="pearl"></span><span id="over-pearls">0</span></span>
+        <span>BEST: <b id="over-best">0</b></span>
+      </div>
+      <button id="replay" aria-label="Play again"></button>
+    </div>
+
+    <div id="loading" class="screen">Loading…</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
