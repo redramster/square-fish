@@ -19,8 +19,8 @@ npm run dev
 
 Open the address that Vite prints.
 
-- **Touch or mouse:** hold above the fish to swim up, below it to dive. Let go and
-  the fish sinks slowly.
+- **Touch or mouse:** tap above the fish to swim up, below it to dive. Each tap is
+  a push that fades, then the fish holds its height. Hold to keep going.
 - **Keyboard:** arrow keys or W and S.
 
 Finish a world to continue to the next one. To start in a given world, add
