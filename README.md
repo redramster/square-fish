@@ -54,16 +54,6 @@ original 3ds Max file.
 | `public/models/` | The converted fish models |
 | `tools/export_buildbox.py` | Exports one world from the Buildbox project |
 | `tools/convert_max.py` | Converts a 3ds Max file to glTF with Blender |
-| `tools/pack.mjs` | Packs the game into one HTML file |
-
-## One-file package
-
-```bash
-npm run pack
-```
-
-This writes `package/SquareFish.html`. The file holds the whole game and runs by
-double-click, with no server.
 
 ## Add a world
 
@@ -75,7 +65,7 @@ Buildbox project in `buildbox/`, a world is exported like this:
 python3 tools/export_buildbox.py buildbox/Game_01/SquareFish_223.bbdoc "World 05" public/world5
 ```
 
-Then add the folder name to the world lists in `src/main.js` and `tools/pack.mjs`.
+Then add the folder name to the world list in `src/main.js`.
 `.claude/skills/add-squarefish-world/SKILL.md` describes the full work, for a
 person or for Claude Code.
 

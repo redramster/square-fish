@@ -1,6 +1,6 @@
 ---
 name: add-squarefish-world
-description: Add the next world of the original Buildbox game to the SquareFish three.js remake - export its data, register it, add any enemy behaviour the engine lacks, verify it in the browser and repack. Use when the user says "build world N", "add world N", "add the next world" or asks for a world by its theme (electricity, blowfish, torpedo, urchins, killer flowers, barrels, shells).
+description: Add the next world of the original Buildbox game to the SquareFish three.js remake - export its data, register it, add any enemy behaviour the engine lacks, and verify it in the browser. Use when the user says "build world N", "add world N", "add the next world" or asks for a world by its theme (electricity, blowfish, torpedo, urchins, killer flowers, barrels, shells).
 ---
 
 # Add a SquareFish world
@@ -26,7 +26,7 @@ more than the world itself. Read only the parts this file points to.
 - `src/level.js` - loads a world, builds sprites, collision shapes. `HIDDEN` lists
   editor helper assets that the game must not draw.
 - `src/game.js` - the engine. One `Game` plays a list of levels in order.
-- `src/main.js` and `tools/pack.mjs` - each holds the list of world folders.
+- `src/main.js` - holds the list of world folders.
 - `.claude/launch.json` - dev server `squarefish`, port 5183.
 
 Scene names in the bbdoc start with `World 01` to `World 14`. Themes, from the
@@ -44,9 +44,7 @@ python3 tools/export_buildbox.py buildbox/Game_01/SquareFish_223.bbdoc "World 04
 
 The exporter prints every asset with its kind, frame counts, shape and sounds, and
 the music it found. That list is how you learn what this world contains without
-opening the data. Then add the folder name to the list in `src/main.js` and to the
-list in `tools/pack.mjs`. Both are needed: the first for the dev server, the second
-for the single-file package.
+opening the data. Then add the folder name to the list in `src/main.js`.
 
 Compare the printed assets and the objects in `level.json` with what the engine
 already does. If everything is covered, the world is done after verification.
@@ -103,9 +101,8 @@ Check what the owner would check: the page loads with no console errors, the fir
 sections look like the original (sprites in place, no helper sprites showing), each
 hazard of this world kills the fish, each new behaviour runs, diamonds and the
 pearl score, the exit of world N-1 leads into world N, and Game Over stops the
-music and ambience. Then run `npm run pack` and confirm `package/SquareFish.html`
-is written. The browser pane cannot open a `file://` page. Headless Chrome with a
-screenshot can, if you want proof that the packed file starts.
+music and ambience. Then run `npx vite build --base ./ --config vite.pages.config.js`,
+the build that GitHub Pages runs on every push to `main`, and confirm it passes.
 
 Report what you verified and what you could not. Sound cannot be heard from here,
 and movement timing against the original can only be judged by the owner.

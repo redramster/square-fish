@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "pack": "node tools/pack.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "three": "^0.187.0"
