@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>SquareFish 3D exploration</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #04707a; }
+      body { font: 600 14px/1.4 system-ui, sans-serif; color: #fff; user-select: none; -webkit-user-select: none; touch-action: none; }
+      #view { position: fixed; inset: 0; }
+      #view canvas { display: block; }
+      #help { position: fixed; left: 14px; top: 12px; opacity: 0.8; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); pointer-events: none; }
+      #help b { font-size: 16px; letter-spacing: 1px; }
+      #boost {
+        position: fixed; right: 22px; bottom: 26px; width: 84px; height: 84px; border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.15); color: #fff;
+        font: inherit; letter-spacing: 1px;
+      }
+      #boost.on { background: rgba(255, 255, 255, 0.45); }
+      #stick, #knob { position: fixed; border-radius: 50%; pointer-events: none; display: none; transform: translate(-50%, -50%); }
+      #stick { width: 150px; height: 150px; border: 2px solid rgba(255, 255, 255, 0.4); }
+      #knob { width: 44px; height: 44px; background: rgba(255, 255, 255, 0.5); }
+      #loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 20px; background: #04707a; }
+    </style>
+  </head>
+  <body>
+    <div id="view"></div>
+    <div id="help">
+      <b>SQUAREFISH 3D</b><br />
+      Steer: arrows / WASD, or drag anywhere<br />
+      Space: sprint &nbsp; Shift: slow down<br />
+      Swim up through the surface to jump
+    </div>
+    <div id="stick"></div>
+    <div id="knob"></div>
+    <button id="boost">SPRINT</button>
+    <div id="loading">Loading…</div>
+    <script type="module" src="/src/explore.js"></script>
+  </body>
+</html>
