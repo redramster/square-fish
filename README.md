@@ -21,7 +21,9 @@ Open the address that Vite prints.
 
 - **Touch or mouse:** tap above the fish to swim up, below it to dive. Each tap is
   a push that fades, then the fish holds its height. Hold to keep going.
-- **Keyboard:** arrow keys or W and S.
+  While holding, drag right to speed up or left to slow down.
+- **Keyboard:** up and down arrows (or W and S) to swim, right and left arrows
+  (or D and A) to speed up and slow down.
 
 Finish a world to continue to the next one. To start in a given world, add
 `?world=N` to the address, for example `?world=3`.

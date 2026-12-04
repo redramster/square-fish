@@ -19,6 +19,12 @@ const GRIP = 1;
 const PUSH_DRAG = Number(new URLSearchParams(location.search).get('drag')) || 3;
 // Speed of a held press as a share of the first push. "?hold=0.7" tries another value.
 const HOLD_SPEED = Number(new URLSearchParams(location.search).get('hold')) || 0.5;
+// Slowest and fastest forward speed the player can ask for, as shares of normal.
+const PACE_MIN = 0.5;
+const PACE_MAX = 1.6;
+// Screen pixels of sideways drag: ignored at first, then full effect after DRAG_FULL more.
+const DRAG_DEAD = 30;
+const DRAG_FULL = 90;
 const FISH_SCREEN_X = 0.28; // share of the view width left of the fish
 const FISH_SIZE = 68; // edge of the 3D body cube, to match the original sprite
 const START_WIDTH = 1136; // the first section is laid as one screen
@@ -89,6 +95,7 @@ export class Game {
 
   bindInput() {
     this.pointerY = null; // world y of the held pointer, or null
+    this.dragX = 0; // how far the held pointer moved sideways from where it went down
     this.keys = new Set();
     const worldY = (e) => (1 - e.clientY / innerHeight) * SCREEN_H;
     const el = this.renderer.domElement;
@@ -99,11 +106,17 @@ export class Game {
     el.addEventListener('pointerdown', (e) => {
       begin();
       this.pointerY = worldY(e);
+      this.dragFrom = e.clientX;
+      this.dragX = 0;
       this.push(this.pointerY > this.fishY ? 1 : -1);
     });
-    el.addEventListener('pointermove', (e) => { if (this.pointerY !== null) this.pointerY = worldY(e); });
+    el.addEventListener('pointermove', (e) => {
+      if (this.pointerY === null) return;
+      this.pointerY = worldY(e);
+      this.dragX = e.clientX - this.dragFrom;
+    });
     for (const type of ['pointerup', 'pointercancel', 'pointerleave']) {
-      el.addEventListener(type, () => { this.pointerY = null; });
+      el.addEventListener(type, () => { this.pointerY = null; this.dragX = 0; });
     }
     addEventListener('keydown', (e) => {
       if (e.repeat) return;
@@ -123,6 +136,15 @@ export class Game {
     if (this.pointerY === null) return 0;
     // Close to the finger the fish eases off, so it settles there and does not shake.
     return THREE.MathUtils.clamp((this.pointerY - this.fishY) / 40, -1, 1);
+  }
+
+  /** -1 to 1: slow down or speed up. Keys, or a held pointer dragged left or right. */
+  throttle() {
+    if (this.keys.has('ArrowRight') || this.keys.has('KeyD')) return 1;
+    if (this.keys.has('ArrowLeft') || this.keys.has('KeyA')) return -1;
+    // A small sideways move is part of a normal tap, so the first pixels do nothing.
+    const beyond = Math.max(0, Math.abs(this.dragX) - DRAG_DEAD) / DRAG_FULL;
+    return Math.sign(this.dragX) * Math.min(1, beyond);
   }
 
   /**
@@ -177,13 +199,14 @@ export class Game {
     this.fishRadius = level.assets[level.character].shape.r;
     const warp = level.settings.timeWarp || 1;
     this.forwardSpeed = level.settings.maxSpeed[0] * UNIT * warp;
+    this.pace = 1; // share of forwardSpeed the fish swims at now
     this.swimSpeed = level.settings.maxSpeed[1] * UNIT * warp;
     this.velocityScale = UNIT * warp;
     // Time warp speeds the whole simulation up, so it applies twice to an acceleration.
     this.fullGravity = level.settings.gravity[1] * UNIT * warp * warp;
-    // The fish holds its height by default. "?gravity=0.08" in the page address
-    // makes it sink with that share of the level's gravity.
-    this.gravity = this.fullGravity * (Number(new URLSearchParams(location.search).get('gravity')) || 0);
+    // The fish sinks with a small share of the level's gravity, set by feel.
+    // "?gravity=0.2" in the page address tries another share.
+    this.gravity = this.fullGravity * (Number(new URLSearchParams(location.search).get('gravity')) || 0.08);
     this.sinkSpeed = this.swimSpeed * 0.18;
 
     const [image, ...layers] = level.backgrounds;
@@ -543,7 +566,11 @@ export class Game {
   }
 
   updatePlaying(dt) {
-    this.fishX += this.forwardSpeed * dt;
+    // The pace eases to the asked speed, and back to normal when the player lets go.
+    const throttle = this.throttle();
+    const pace = throttle > 0 ? 1 + throttle * (PACE_MAX - 1) : 1 + throttle * (1 - PACE_MIN);
+    this.pace += (pace - this.pace) * Math.min(1, dt * 2.5);
+    this.fishX += this.forwardSpeed * this.pace * dt;
     // Swim toward the side the player holds. With no input the fish sinks under
     // gravity, slower than it can swim. Nothing stops it at the screen edges:
     // hidden kill planes of the level wait just outside the top and the bottom.
@@ -551,8 +578,8 @@ export class Game {
     // A held press keeps the fish cruising at a share of the push speed.
     const cruise = this.held() * this.swimSpeed * HOLD_SPEED;
     this.fishVy = cruise + (this.fishVy - cruise) * Math.exp(-PUSH_DRAG * dt);
-    // The fish sinks only when "?gravity=" is in the page address.
-    if (this.gravity) this.fishVy = Math.max(this.fishVy + this.gravity * dt, Math.min(this.fishVy, -this.sinkSpeed));
+    // With no press the fish sinks slowly, up to sinkSpeed.
+    if (!this.held()) this.fishVy = Math.max(this.fishVy + this.gravity * dt, Math.min(this.fishVy, -this.sinkSpeed));
     this.fishY += this.fishVy * dt;
     this.updateCamera();
     this.extendLevel();
