@@ -8,6 +8,10 @@ from the crab and stay away from everything else.
 
 ## Play
 
+Play it in the browser: https://redramster.github.io/square-fish/
+
+To run it on your own computer:
+
 ```bash
 npm install
 npm run dev
