@@ -73,6 +73,10 @@ Then add the folder name to the world lists in `src/main.js` and `tools/pack.mjs
 `.claude/skills/add-squarefish-world/SKILL.md` describes the full work, for a
 person or for Claude Code.
 
+## Credits
+
+SquareFish was created by Eyal Katz and Ram Almog.
+
 ## Third-party code
 
 `tools/vendor/io_scene_max` is a Blender add-on that reads 3ds Max files. Its
